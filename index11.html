@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .sombra {
+        box-shadow: 5px 5px 8px 5px rgba(0, 0, 0, 0.5);
+      }
+
+      .cuadro {
+        border: 1px solid black;
+        width: 150px;
+        height: 150px;
+      }
+
+      .fondo {
+        background-color: antiquewhite;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>JavaScript</h1>
+    <div class="cuadro sombra">Este es el contenido del div</div>
+    <di class="input" id="resultado"></div>
+    <form action="text">
+      <input class="input" id="nombre" type="text" placeholder="Escribe..." value="Paco" />
+    </form>
+    <div class="input"></div>
+    
+    <script>
+      console.log("Hola mundo!!"); /*Depurar el codigo (Muestra en la consola)*/
+      document.write("<h1>Titulo chuleta</h1>"); /*Para escribir en el texto*/
+
+      /*Las comillas = Poner texto*/
+      let miNombre = "Omar";
+      console.log(miNombre); /*Nombre de la variable*/
+
+      /*LET = VARIABLE*/
+      /*CONST = CONSTANTE*/
+      miNombre = "Pepa";
+      document.write(miNombre);
+      /*Una variable es una caja con info*/
+
+      let apellido = "Sánchez";
+
+      const miDiv = document.querySelector(".cuadro"); /SELECCIONAR ELEMENTO HTML O CSS/
+
+      console.log("te llamas " + miNombre + " " + apellido);
+      console.log(miDiv.innerHTML); /*innerHTML = lo que tiene dentro elemento seleccionado*/
+      console.log(miDiv.classList); /*Mostrar todas las clases de Elemento*/
+      miDiv.classList.add("borde-5"); /*AÑADIR CLASE*/
+      miDiv.classList.remove("sombra"); /*QUITAR CLASE*/
+      miDiv.innerHTML = "<h2>HolaComoEstamos</h2>"; /*CAMBIAR CONTENIDO ELEMENTO*/
+    
+      const inputNombre=document.querySelector("#nombre")
+      console.log(inputNombre.id)
+      console.log(inputNombre.value)
+      console.log(inputNombre.placeholder)
+
+      inputNombre.value = "Paca"
+
+      function saludar(saludo) { /DECLARAR FUNCIÓN CON VARIABLE SIN INDICAR VALOR/
+            console.log(saludo) /*console.log CON VARIABLE*/
+        }
+      saludar("Hola") /*Se declara el valor de la variable*/
+      saludar("Bacalao")
+      saludar("Qué pasa!")
+
+      /*ESCUCHADOR DE EVENTOS*/
+
+      miDiv.addEventListener ("click", contador) /*COMA PARA AÑADIR SEGUNDO PARÁMETRO*/
+      let cuenta = 0        
+        function contador() {
+              console.log("cuenta vale: " + cuenta)
+              cuenta = cuenta + 1
+        }
+
+        const valor = document.getElementById('#nombre').value;
+        console.log(inputNombre)
+    </script>
+  </body>
+</html>

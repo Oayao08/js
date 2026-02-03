@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Exercici 1</h1>
+
+    <div id="contenido">
+        Contenido div
+    </div>
+
+    <input type="text" id="entrada">
+    <h2 id="titulo">Titulo</h2>
+    <button id="btn">Pulsar</button>
+    <div id="resultado">Resultado</div>
+
+    <script>
+        // EXERCICI 1: MOSTRAR A CONSOLA
+        console.log("Hola, món!")
+
+        // EXERCICI 2: DECLARAR VARIABLES + CONCATENACIÓ
+        let nom = "Omar";
+        let cognom = "Ayaou";
+
+        console.log("El meu nom és " + nom + " " + cognom);
+
+        // EXERCICI 3: FUNCTION DE SALUDA
+        function saluda(nom) {
+            console.log("Hola, " + nom + "!");
+        }
+        saluda("Marc")
+        saluda("Laura")
+        saluda("Pep")
+
+        // EXERCICI 4: CANVIAR CONTINGUT DIV
+        const div = document.querySelector("#contenido");
+        div.innerHTML = "<strong>He canviat el text!</strong>";
+
+        // EXERCICI 5: AFEGIR I TREURE CLASSES
+        div.classList.add("destacado");
+        div.classList.remove("destacado");
+        div.classList.add("destacado");
+
+        // EXERCICI 6: LLEGIR I MOSTRAR VALOR INPUT
+        const input = document.querySelector("#entrada");
+        const btn = document.querySelector("#btn");
+
+        //Crear función
+        function mostraValor() {
+            console.log(input.value);
+        }
+        
+        btn.addEventListener("click", mostraValor);
+
+        //EXERCICI 7: COMPTADOR DE CLICS
+
+        document.querySelector("#contenido"); //seleccionar div
+        let comptador = 0; //variable contador
+        
+        function incrementa() {
+            comptador = comptador + 1;
+            div.innerHTML = "Has clicat exitosament " + comptador + "vegades";
+        }
+
+        div.addEventListener("click", incrementa);
+
+        // EXERCICI 8: INPUT QUE ESCRIBE AL DIV
+        const resultado = document.querySelector("#resultado");
+        
+        function copiaInput() {
+            if (input.value === "") {
+                resultado.innerHTML = "No has escrit res";
+            } else {
+                resultado.innerHTML = input.value;
+            }
+        }
+
+        btn.addEventListener("click", copiaInput);
+
+        //EXERCICI 9: ALTEERNAR CLASSE AL FER CLIC
+        function alterna() {
+            const div = document.querySelector("#contenido");
+
+            function alterna() {
+            div.classList.toggle("destacado"); // Si clase está, la quita -- Si no está, la pone
+            }
+
+            div.addEventListener("click", alterna);
+
+        }
+
+        // EXERCICI 10: SALUTACIÓ PERSONALITZADA
+
+        const titulo = document.querySelector("#titulo");
+        
+        // Canviar títuol carregar
+        titulo.innerHTML = "Salut";
+
+        function saludar() {
+            const nom = input.value.trim(); //.value obtiene el valor de input
+            //.trim() elimina espacios en blanco al inicio y final del texto Ej: "   Texto  "
+            
+            // CONDICIONALES
+
+            if (nom === "") { // === "" Es si está vacío, sin texto
+                resultado.innerHTML = "Si us plau, escriu el teu nom."
+            } else {
+                resultado.innerHTML = "Hola, " + nom + "! Benvingut a la meva web.";
+            }
+
+            // CONDICIONALES
+            
+        }
+
+        btn.addEventListener("click", saluda);
+    </script>
+</body>
+</html>
